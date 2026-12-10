@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-193934-F115-bavaresco-murao-quintino-permutation-two-query-advantage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite alphabet, an indexed family of permutations of that alphabet, and a prior on the labels for which the average success probability of a two-query sequential strategy strictly exceeds a common upper bound on the average success probabilities of all two-query parallel strategies? Success means identifying the label. In each trial, one label is drawn from the prior and the same unknown permutation is queried twice.",
+          "title": "Two-query sequential advantage for classical permutation channels (Bavaresco–Murao–Quintino)",
+          "value": "A positive answer isolates the benefit of adapting the second query to the first output in a minimum-error discrimination task with reversible deterministic classical channels."
+        },
+        "zh": {
+          "statement": "是否存在一个有限字母表、一个由标签索引的字母表置换族和一个标签先验分布，使得某个两次查询的序贯策略正确判别标签的平均概率，严格大于所有两次查询的并行策略所共有的一个成功率上界？每次试验从先验分布抽取一个标签，两次查询都作用于同一个未知置换。",
+          "title": "经典置换信道判别的两次查询序贯优势（Bavaresco–Murao–Quintino）",
+          "value": "肯定的答案表明，在可逆确定性经典信道的最小错误判别中，根据首次输出调整第二次查询就可以带来严格优势。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jessica Bavaresco",
+          "Mio Murao",
+          "Marco Túlio Quintino"
+        ],
+        "locator": "arXiv:2105.13369v3, § VII (Conclusion), printed and PDF p. 10, left column, the paragraph beginning on p. 9 with “Finally, an interesting open question”. The sentence beginning “Assuming the analog of a unitary channel” asks about sequential discrimination of channels described by permutation matrices.",
+        "path": "README.md",
+        "prior_credit": "TrureTuring proves the existential two-query answer in D5.S3.Quantum.Information.ClassicalPermutationSequentialAdvantage.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. The construction uses a uniform prior on four permutations of six symbols and a common parallel upper bound of 3/4, while its sequential strategy succeeds with probability 1.",
+        "revision": "51fe9aa242ee5ebd40b4d488a538c78a9ec9e383",
+        "sha256": "d9a5ba65d35aceb73c6c02bc3757ad1b1d388370b3c1db92b209629046ae6609"
+      },
+      "state": "preparing",
+      "target_digest": "db3871a53e49feebf33553c2b50e77f5ff1e9b8d57ce100a010772dc03ae6536"
+    }
+  }
 }
