@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Can a randomized sequential strategy achieve a strictly higher average probability of identifying the label of an unknown classical permutation channel than the best randomized parallel strategy, for some finite alphabet, finite ensemble with a prior, and common positive finite query budget?",
+      "id": "source-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (extra n m : ℕ) (p : StdSimplex ℝ (Fin m)) (π : Fin m → Equiv.Perm (Fin n))\n    (policy : QueryPolicy n extra)\n    (δ : QueryTuple n extra → QueryTuple n extra → StdSimplex ℝ (Fin m)) (c : ℝ),\n    (∀ (q : StdSimplex ℝ (QueryTuple n extra))\n      (d : QueryTuple n extra → QueryTuple n extra → StdSimplex ℝ (Fin m)),\n      parallelSuccess p π q d ≤ c) ∧\n    c < sequentialSuccess p π policy δ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两类策略使用相同的 $k\\ge 1$ 次查询。允许重复输入。",
+      "id": "budget",
+      "lean_fragment": "def BavarescoMuraoQuintino.QueryTuple (n extra : ℕ) : Type :=\n  Nat.rec (motive := fun _ => Type) (Fin n) (fun _ tail => Fin n × tail) extra",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $X$ 为有限字母表，$I$ 为有限标签集。每个标签 $i\\in I$ 指定一个置换 $\\pi_i:X\\to X$。用 $\\Delta(A)$ 表示有限集 $A$ 上的概率分布，设 $p\\in\\Delta(I)$ 为标签先验分布。每次试验从 $p$ 抽取一个标签。对同一个未知信道，每次输入 $x$ 都得到输出 $\\pi_i(x)$。两类策略使用相同的 $k\\ge 1$ 次查询。允许重复输入。",
+      "id": "same-channel-and-prior",
+      "lean_fragment": "def BavarescoMuraoQuintino.queryOutputs {n : ℕ} (π : Equiv.Perm (Fin n)) (extra : ℕ) :\n    QueryTuple n extra → QueryTuple n extra :=\n  Nat.rec (motive := fun steps => QueryTuple n steps → QueryTuple n steps)\n    (fun (x : Fin n) => π x)\n    (fun steps tail (x : Fin n × QueryTuple n steps) => (π x.1, tail x.2))\n    extra",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A parallel strategy uses a joint distribution $q\\in\\Delta(X^k)$ to sample an ordered input tuple $x\\in X^k$ before receiving any output. For label $i$ write $y^{(i)}=(\\pi_i(x_1),\\ldots,\\pi_i(x_k))$ for the output tuple. The decoder $d:X^k\\times X^k\\to\\Delta(I)$ reads both tuples. Its average success is\n$$\nS_{\\mathrm{par}}(q,d)\n=\\sum_{i\\in I}p_i\\sum_{x\\in X^k}q(x)\\,d(x,y^{(i)})_i.\n$$",
+      "id": "parallel-success",
+      "lean_fragment": "noncomputable def BavarescoMuraoQuintino.parallelSuccess {n m extra : ℕ}\n    (p : StdSimplex ℝ (Fin m)) (π : Fin m → Equiv.Perm (Fin n))\n    (q : StdSimplex ℝ (QueryTuple n extra))\n    (d : QueryTuple n extra → QueryTuple n extra → StdSimplex ℝ (Fin m)) : ℝ :=\n  letI : Fintype (QueryTuple n extra) := queryTupleFintype n extra\n  ∑ i, p.weights i * ∑ x, q.weights x * (d x (queryOutputs (π i) extra x)).weights i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "序贯策略用规则 $K_t:X^{t-1}\\times X^{t-1}\\to\\Delta(X)$ 选择每次查询的输入，其中 $1\\le t\\le k$。第 $t$ 轮根据此前的输入 $x_{<t}$ 和输出 $y^{(i)}_{<t}$ 确定下一次输入的分布，再从该分布抽取输入。首轮使用空历史。",
+      "id": "adaptive-policy",
+      "lean_fragment": "def BavarescoMuraoQuintino.QueryPolicy (n extra : ℕ) : Type :=\n  Nat.rec (motive := fun _ => Type) (StdSimplex ℝ (Fin n))\n    (fun _ tail => StdSimplex ℝ (Fin n) × (Fin n → Fin n → tail))\n    extra",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "判别规则 $\\delta:X^k\\times X^k\\to\\Delta(I)$ 读取完整的查询记录。平均成功率为\n$$\nS_{\\mathrm{seq}}(K,\\delta)\n=\\sum_{i\\in I}p_i\\sum_{x\\in X^k}\n\\left(\\prod_{t=1}^{k} K_t(x_{<t},y^{(i)}_{<t})(x_t)\\right)\\delta(x,y^{(i)})_i.\n$$",
+      "id": "sequential-success",
+      "lean_fragment": "noncomputable def BavarescoMuraoQuintino.sequentialExpectation {n : ℕ}\n    (π : Equiv.Perm (Fin n)) (extra : ℕ) :\n    QueryPolicy n extra → (QueryTuple n extra → QueryTuple n extra → ℝ) → ℝ :=\n  Nat.rec (motive := fun steps =>\n      QueryPolicy n steps → (QueryTuple n steps → QueryTuple n steps → ℝ) → ℝ)\n    (fun (q : StdSimplex ℝ (Fin n)) payoff =>\n      ∑ x : Fin n, q.weights x * payoff x (π x))\n    (fun steps tail\n        (policy : StdSimplex ℝ (Fin n) × (Fin n → Fin n → QueryPolicy n steps)) payoff =>\n      ∑ x : Fin n, policy.1.weights x *\n        tail (policy.2 x (π x)) (fun xs ys => payoff (x, xs) (π x, ys)))\n    extra",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两类策略共用字母表、信道族、先验分布和查询预算。对所选序贯策略，要求存在实数 $c\\in\\mathbb{R}$，使得每个并行策略均满足 $S_{\\mathrm{par}}(q,d)\\le c$，且 $c<S_{\\mathrm{seq}}(K,\\delta)$。",
+      "id": "strict-gap",
+      "lean_fragment": "    (∀ (q : StdSimplex ℝ (QueryTuple n extra))\n      (d : QueryTuple n extra → QueryTuple n extra → StdSimplex ℝ (Fin m)),\n      parallelSuccess p π q d ≤ c) ∧\n    c < sequentialSuccess p π policy δ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8bad656d1bba95518242375cd3f6e9cbd5f07541",
+  "reading": {
+    "en": {
+      "contribution": "The target states a strict gain in prior-weighted minimum-error discrimination for a finite alphabet and permutation ensemble at a common positive finite budget.",
+      "credit": "Jessica Bavaresco, Mio Murao and Marco Túlio Quintino posed the question. Trureturing supplies a two-query witness with sequential success one and parallel success at most three quarters.",
+      "motivation": "The conclusion of arXiv:2105.13369v3 asks whether sequential strategies can improve discrimination of classical permutation channels.",
+      "statement": "Can a randomized sequential strategy achieve a strictly higher average probability of identifying the label of an unknown classical permutation channel than the best randomized parallel strategy, for some finite alphabet, finite ensemble with a prior, and common positive finite query budget?",
+      "title": "Can sequential queries improve classical permutation channel discrimination?"
+    },
+    "zh": {
+      "contribution": "以同一未知置换、先验和共同有限预算比较两类随机化策略，要求先验平均判别成功率获得严格优势。",
+      "credit": "原问由 Jessica Bavaresco、Mio Murao 与 Marco Túlio Quintino 提出。Trureturing 的固定 result 给出两次查询的肯定见证。",
+      "motivation": "论文结论询问经典置换信道的判别能否因序贯查询得到改善。",
+      "statement": "是否存在有限字母表、带先验分布的有限信道族和一个共同的有限正整数查询预算，使得某个随机化序贯策略正确识别未知经典置换信道的标签的平均概率，严格高于最优随机化并行策略？",
+      "title": "序贯查询能否提高经典置换信道的判别成功率？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-193934-F115-bavaresco-murao-quintino-permutation-two-query-advantage",
+  "review_scope": {
+    "boundary_cases": "允许重复输入及零先验质量。可补足未用的正预算。零次只凭先验猜测。私有随机种子独立于标签。对于给定历史，所有相容置换所对应的种子事件相同，因此可用只依赖历史的条件输入与解码分布表达私有随机性。",
+    "correspondence": {
+      "conclusion": "存在共同上界 c 约束全部并行策略，且至少一个序贯策略严格超过 c。",
+      "correspondence": "并行成功率为先验、输入元组及正确解码概率的加权和。序贯期望按条件输入权重递归，展开得到路径乘积及终点正确解码概率，再对先验平均。",
+      "definitions": "有限字母表及标签集由 Fin 表示，置换由 Equiv.Perm 表示，先验及随机规则由 StdSimplex 表示，记录由 QueryTuple 表示。",
+      "hypotheses": "每次试验只抽取一个标签。两个策略类共享该试验模型下的同一先验、置换族和预算。",
+      "reviewer": "site-review-iqr0r0NGiw7z0tDHA1Zc1IfoZoWxcnXH4pAzc7T0DQU",
+      "scope": "肯定命题只需要一个共同有限正预算的见证。否定覆盖每个正预算、每个合法实例与全部序贯策略。",
+      "source_statement": "arXiv:2105.13369v3 第 VII 节第十页左栏的置换矩阵问句。第 II 节定义有限先验和对同一未知信道的多次查询。式 (16) 给出共同 k 下的先验平均成功率。"
+    },
+    "dependencies": "目标使用 Mathlib 中的有限类型、实数、置换和概率单纯形。适配器固定引用 Trureturing 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5，在 extra = 1 处复用两次查询定理。",
+    "domains": "k = extra + 1，字母表为 Fin n，标签集为 Fin m。并行输入分布在 QueryTuple 上，序贯条件分布在 Fin n 上，两类解码分布在 Fin m 上。",
+    "nonvacuity": "首轮和先验分布保证字母表与标签非空。固定输入元组后，逐输出选择先验质量最大的相容标签。再在有限元组中取最优者，因而并行最优值可达。随机化输入与解码给出这些成功率的加权平均。",
+    "preparer": "site-publication-8bad656d1bba95518242375cd3f6e9cbd5f07541",
+    "reviewer": "site-review-iqr0r0NGiw7z0tDHA1Zc1IfoZoWxcnXH4pAzc7T0DQU",
+    "source_sha256": "32b8ec17e6362d638f5acbb24b796f23bf9c70f9998f6fc85199380d16592945",
+    "target_digest": "a3b3b3d4ae620a7c358008db9944fbc30b8c779b071e3898bd367fae7306fb29"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jessica Bavaresco",
+      "Mio Murao",
+      "Marco Túlio Quintino"
+    ],
+    "locator": "arXiv 2105.13369 version three. In the conclusion on printed and PDF page ten, left column, in the sentence beginning “Assuming the analog of a unitary channel”.",
+    "path": "README.md",
+    "prior_credit": "Trureturing provides the two-query witness. For a uniform prior on four permutations of six symbols, its sequential strategy succeeds with probability one, and every parallel strategy succeeds with probability at most three quarters. The linked result supplies a witness for the common budget in the existence claim.",
+    "revision": "8bad656d1bba95518242375cd3f6e9cbd5f07541",
+    "sha256": "32b8ec17e6362d638f5acbb24b796f23bf9c70f9998f6fc85199380d16592945"
+  },
+  "source_digest": "32b8ec17e6362d638f5acbb24b796f23bf9c70f9998f6fc85199380d16592945",
+  "sources": {
+    "README.md": {
+      "sha256": "32b8ec17e6362d638f5acbb24b796f23bf9c70f9998f6fc85199380d16592945"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Convexity\nopen scoped BigOperators\n\n/-- An ordered tuple of inputs or outputs for a budget of `extra + 1` queries. -/\ndef BavarescoMuraoQuintino.QueryTuple (n extra : ℕ) : Type :=\n  Nat.rec (motive := fun _ => Type) (Fin n) (fun _ tail => Fin n × tail) extra\n\nopen BavarescoMuraoQuintino\n\nnoncomputable def BavarescoMuraoQuintino.queryTupleFintype (n extra : ℕ) :\n    Fintype (QueryTuple n extra) :=\n  Nat.rec (motive := fun steps => Fintype (QueryTuple n steps))\n    (inferInstance : Fintype (Fin n))\n    (fun steps tail =>\n      letI : Fintype (QueryTuple n steps) := tail\n      show Fintype (Fin n × QueryTuple n steps) from inferInstance)\n    extra\n\n/-- Apply the same unknown permutation to each query input in order. -/\ndef BavarescoMuraoQuintino.queryOutputs {n : ℕ} (π : Equiv.Perm (Fin n)) (extra : ℕ) :\n    QueryTuple n extra → QueryTuple n extra :=\n  Nat.rec (motive := fun steps => QueryTuple n steps → QueryTuple n steps)\n    (fun (x : Fin n) => π x)\n    (fun steps tail (x : Fin n × QueryTuple n steps) => (π x.1, tail x.2))\n    extra\n\n/-- At each query choose an input distribution, then choose the continuation\nusing the input and its output if queries remain. -/\ndef BavarescoMuraoQuintino.QueryPolicy (n extra : ℕ) : Type :=\n  Nat.rec (motive := fun _ => Type) (StdSimplex ℝ (Fin n))\n    (fun _ tail => StdSimplex ℝ (Fin n) × (Fin n → Fin n → tail))\n    extra\n\n/-- Average the terminal payoff for the full ordered transcript. -/\nnoncomputable def BavarescoMuraoQuintino.sequentialExpectation {n : ℕ}\n    (π : Equiv.Perm (Fin n)) (extra : ℕ) :\n    QueryPolicy n extra → (QueryTuple n extra → QueryTuple n extra → ℝ) → ℝ :=\n  Nat.rec (motive := fun steps =>\n      QueryPolicy n steps → (QueryTuple n steps → QueryTuple n steps → ℝ) → ℝ)\n    (fun (q : StdSimplex ℝ (Fin n)) payoff =>\n      ∑ x : Fin n, q.weights x * payoff x (π x))\n    (fun steps tail\n        (policy : StdSimplex ℝ (Fin n) × (Fin n → Fin n → QueryPolicy n steps)) payoff =>\n      ∑ x : Fin n, policy.1.weights x *\n        tail (policy.2 x (π x)) (fun xs ys => payoff (x, xs) (π x, ys)))\n    extra\n\nnoncomputable def BavarescoMuraoQuintino.parallelSuccess {n m extra : ℕ}\n    (p : StdSimplex ℝ (Fin m)) (π : Fin m → Equiv.Perm (Fin n))\n    (q : StdSimplex ℝ (QueryTuple n extra))\n    (d : QueryTuple n extra → QueryTuple n extra → StdSimplex ℝ (Fin m)) : ℝ :=\n  letI : Fintype (QueryTuple n extra) := queryTupleFintype n extra\n  ∑ i, p.weights i * ∑ x, q.weights x * (d x (queryOutputs (π i) extra x)).weights i\n\nnoncomputable def BavarescoMuraoQuintino.sequentialSuccess {n m extra : ℕ}\n    (p : StdSimplex ℝ (Fin m)) (π : Fin m → Equiv.Perm (Fin n))\n    (policy : QueryPolicy n extra)\n    (δ : QueryTuple n extra → QueryTuple n extra → StdSimplex ℝ (Fin m)) : ℝ :=\n  ∑ i, p.weights i *\n    sequentialExpectation (π i) extra policy (fun x y => (δ x y).weights i)\n\n/-- A strict sequential advantage for classical permutation channels at some\npositive finite query budget shared by both strategy classes. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (extra n m : ℕ) (p : StdSimplex ℝ (Fin m)) (π : Fin m → Equiv.Perm (Fin n))\n    (policy : QueryPolicy n extra)\n    (δ : QueryTuple n extra → QueryTuple n extra → StdSimplex ℝ (Fin m)) (c : ℝ),\n    (∀ (q : StdSimplex ℝ (QueryTuple n extra))\n      (d : QueryTuple n extra → QueryTuple n extra → StdSimplex ℝ (Fin m)),\n      parallelSuccess p π q d ≤ c) ∧\n    c < sequentialSuccess p π policy δ\n",
+    "state": "preparing",
+    "target_digest": "a3b3b3d4ae620a7c358008db9944fbc30b8c779b071e3898bd367fae7306fb29"
+  },
+  "target_id": "proposition"
+}
