@@ -24,6 +24,30 @@
           "value": "肯定答案表明，在可逆的确定性经典信道的最小错误判别中，根据较早的输出调整后续查询可以提高平均判别成功率。"
         }
       },
+      "review": {
+        "boundary_cases": "允许重复输入及零先验质量。可补足未用的正预算。零次只凭先验猜测。私有随机种子独立于标签。对于给定历史，所有相容置换所对应的种子事件相同，因此可用只依赖历史的条件输入与解码分布表达私有随机性。",
+        "correspondence": {
+          "conclusion": "存在共同上界 c 约束全部并行策略，且至少一个序贯策略严格超过 c。",
+          "correspondence": "并行成功率为先验、输入元组及正确解码概率的加权和。序贯期望按条件输入权重递归，展开得到路径乘积及终点正确解码概率，再对先验平均。",
+          "definitions": "有限字母表及标签集由 Fin 表示，置换由 Equiv.Perm 表示，先验及随机规则由 StdSimplex 表示，记录由 QueryTuple 表示。",
+          "hypotheses": "每次试验只抽取一个标签。两个策略类共享该试验模型下的同一先验、置换族和预算。",
+          "reviewer": "site-review-iqr0r0NGiw7z0tDHA1Zc1IfoZoWxcnXH4pAzc7T0DQU",
+          "scope": "肯定命题只需要一个共同有限正预算的见证。否定覆盖每个正预算、每个合法实例与全部序贯策略。",
+          "source_statement": "arXiv:2105.13369v3 第 VII 节第十页左栏的置换矩阵问句。第 II 节定义有限先验和对同一未知信道的多次查询。式 (16) 给出共同 k 下的先验平均成功率。"
+        },
+        "dependencies": "目标使用 Mathlib 中的有限类型、实数、置换和概率单纯形。适配器固定引用 Trureturing 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5，在 extra = 1 处复用两次查询定理。",
+        "domains": "k = extra + 1，字母表为 Fin n，标签集为 Fin m。并行输入分布在 QueryTuple 上，序贯条件分布在 Fin n 上，两类解码分布在 Fin m 上。",
+        "evidence": {
+          "audit_sha256": "2225e03f8ac1cc251e4f1bee7ce223ea7e7ca2a62ab470dbd7df669a8c9675dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73a26728d25d52a8806b6435f29d767866583132e981165e5d88e3fe0d1e94ee"
+        },
+        "nonvacuity": "首轮和先验分布保证字母表与标签非空。固定输入元组后，逐输出选择先验质量最大的相容标签。再在有限元组中取最优者，因而并行最优值可达。随机化输入与解码给出这些成功率的加权平均。",
+        "preparer": "site-publication-8bad656d1bba95518242375cd3f6e9cbd5f07541",
+        "reviewer": "site-review-iqr0r0NGiw7z0tDHA1Zc1IfoZoWxcnXH4pAzc7T0DQU",
+        "source_sha256": "32b8ec17e6362d638f5acbb24b796f23bf9c70f9998f6fc85199380d16592945",
+        "target_digest": "a3b3b3d4ae620a7c358008db9944fbc30b8c779b071e3898bd367fae7306fb29"
+      },
       "source": {
         "authors": [
           "Jessica Bavaresco",
@@ -36,7 +60,7 @@
         "revision": "8bad656d1bba95518242375cd3f6e9cbd5f07541",
         "sha256": "32b8ec17e6362d638f5acbb24b796f23bf9c70f9998f6fc85199380d16592945"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a3b3b3d4ae620a7c358008db9944fbc30b8c779b071e3898bd367fae7306fb29"
     }
   }
