@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一次查询时两个策略类具有相同最优值。零次时两类都只凭先验猜测。",
+      "clause": "source-question",
+      "conclusion": "存在一个序贯策略，其平均成功率严格超过同一实例的并行最优值。",
+      "definitions": "经典置换信道把每个输入符号映到其置换像。成功事件是猜中抽取的标签。",
+      "dependencies": "arXiv:2105.13369v3 第 VII 节第十页左栏、第 II 节及式 (16)。Lean 目标使用两类成功率。",
+      "hypotheses": "第十页原句以置换矩阵限定信道。第 II 节给出有限先验信道集和有限次使用同一未知信道的任务。式 (16) 比较在共同 k 下的先验平均最优成功率。",
+      "nonvacuity": "概率向量的总质量为一，因而有标签和首轮输入符号。合法实例中存在实际的并行策略。",
+      "quantifiers": "存在共同预算、有限字母表、标签集、先验、置换族、序贯策略和实上界。随后全称量化同实例每个并行策略。",
+      "scope_and_credit": "肯定命题只需要一个共同有限正预算的见证。否定覆盖每个正预算、每个合法实例与全部序贯策略。原问由 Jessica Bavaresco、Mio Murao 与 Marco Túlio Quintino 提出。Trureturing 的固定 result 给出两次查询的肯定见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "extra = 0 对应一轮。在非空字母表上，至多 k 次可通过补输固定符号并忽略补出的输出转为恰好 k 次。",
+      "clause": "budget",
+      "conclusion": "所有正整数预算都在定义域内。实例中的两类策略调用次数相同。",
+      "definitions": "元组基例为单个符号，每次递归在其前面加一个符号。",
+      "dependencies": "QueryTuple、queryTupleFintype、QueryPolicy 和两个成功率共享 extra。",
+      "hypotheses": "两类策略共享 extra。输入是按顺序记录的，可重复。",
+      "nonvacuity": "存在首轮分布即可取得补足预算所需的输入符号。",
+      "quantifiers": "extra 遍历自然数，实际预算 k = extra + 1。n 和 m 可随预算选择。",
+      "scope_and_credit": "肯定命题只需要一个共同有限正预算的见证。否定覆盖每个正预算、每个合法实例与全部序贯策略。固定证明取 extra = 1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许零先验权重。若要求信道互异，可在每个同置换类保留先验质量最大者并归一化，两类最优成功率按同一系数缩放。",
+      "clause": "same-channel-and-prior",
+      "conclusion": "同一个置换逐坐标产生查询结果，两种策略的成功率均取同一先验下的平均。",
+      "definitions": "Fin n 和 Fin m 表示字母表和标签集。Equiv.Perm 表示置换，StdSimplex 表示概率分布。",
+      "dependencies": "queryOutputs 处理并行输出。sequentialExpectation 的递归在固定 π 下执行。两个成功率均在最外层对标签加权。",
+      "hypotheses": "每次试验抽取一个标签，余下所有查询都用该标签对应的置换。",
+      "nonvacuity": "空标签集上不存在总质量为一的先验。",
+      "quantifiers": "每个标签指定一个置换。两个成功率均按 p.weights i 对标签求和。",
+      "scope_and_credit": "论文原句的 permutation matrix 对应有限字母表上的置换。共同先验及未知信道来自论文的判别语境。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许点质量、任意混合及重复输入。不可达记录的解码值可任取。",
+      "clause": "parallel-success",
+      "conclusion": "parallelSuccess 与双语并行公式逐项相同，允许输入之间的相关性。",
+      "definitions": "对标签与输入元组求和，乘积因子是先验质量、元组质量及正确解码概率。",
+      "dependencies": "QueryTuple、queryTupleFintype、queryOutputs 与 StdSimplex.weights。",
+      "hypotheses": "收到任何输出前抽取完整有序输入元组。解码器读取实际输入和输出两个元组。",
+      "nonvacuity": "任一固定元组与恒定解码器都是合法策略。固定输入元组后，逐输出选择先验质量最大的相容标签。再在有限元组中取最优者，因而并行最优值可达。随机化输入与解码给出这些成功率的加权平均。",
+      "quantifiers": "遍历同一实例上的所有联合输入分布 q 及随机解码器 d。",
+      "scope_and_credit": "固定上游定理对两次预算上的任意联合输入分布和随机解码器给出上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "私有随机种子独立于标签。对于给定历史，所有相容置换所对应的种子事件相同，因此可用只依赖历史的条件输入与解码分布表达私有随机性。零概率历史上的条件分布可任取。",
+      "clause": "adaptive-policy",
+      "conclusion": "QueryPolicy 与双语稿的逐轮条件核表示同一类随机化序贯规则。",
+      "definitions": "根节点给出首轮分布，一个输入及输出对选出其子树，分支路径记录全历史。",
+      "dependencies": "QueryPolicy 与 sequentialExpectation 的分支 policy.2 x (π x)。",
+      "hypotheses": "首轮使用空历史，后续只依据此前输入和观察输出。",
+      "nonvacuity": "给定任一输入符号，每个节点都可使用集中于该符号的分布。",
+      "quantifiers": "每轮对每个输入和输出历史指定一个条件输入分布。",
+      "scope_and_credit": "序贯策略可利用任一较早输出来选择后续输入。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "路径任一条件权重为零时该路径贡献为零。",
+      "clause": "sequential-success",
+      "conclusion": "递归期望展开逐项得到两种语言的序贯成功率公式。",
+      "definitions": "基例为一轮输入质量乘终点回报。递归每层乘当前条件权重并对输入求和，展开为路径上的条件权重乘积。sequentialSuccess 用 δ 的正确标签分量作为回报并对先验加权。",
+      "dependencies": "QueryPolicy、QueryTuple、sequentialExpectation、sequentialSuccess 与 StdSimplex.weights。",
+      "hypotheses": "固定置换决定每个输出，过去输入和输出确定分支。",
+      "nonvacuity": "每个节点的概率分布归一化，固定标签下路径权重的总和为一。",
+      "quantifiers": "按每个抽取标签和该标签的每条输入路径求和。终点解码读取完整输入和输出记录。",
+      "scope_and_credit": "在 extra = 1 时，适配器把两个元组送入上游解码器，传参顺序为输入一、输出一、输入二、输出二。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于并行最优值无法满足严格提升。命题的否定要求每个实例的每个序贯策略均有并行策略达到至少同等成功率。",
+      "clause": "strict-gap",
+      "conclusion": "取可达并行最优值为 c 得到一个方向。由全部并行成功率至多为 c 且序贯值严格超过 c 得到反向。",
+      "definitions": "同一字母表、信道族、先验和预算上的共同实上界。",
+      "dependencies": "parallelSuccess、sequentialSuccess、有限最大值及实数序关系。",
+      "hypotheses": "固定输入元组后，逐输出选择先验质量最大的相容标签。再在有限元组中取最优者，因而并行最优值可达。随机化输入与解码给出这些成功率的加权平均。",
+      "nonvacuity": "并行最大值可达。上游实例取 c = 3/4，序贯成功率为 1。",
+      "quantifiers": "存在一个实数 c，且 c 的选择先于全部并行策略的全称量化。",
+      "scope_and_credit": "肯定命题只需要一个共同有限正预算的见证。否定覆盖每个正预算、每个合法实例与全部序贯策略。原问由 Jessica Bavaresco、Mio Murao 与 Marco Túlio Quintino 提出。Trureturing 的固定 result 给出两次查询的肯定见证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73a26728d25d52a8806b6435f29d767866583132e981165e5d88e3fe0d1e94ee",
+  "repository": "lean4human/L4H-20261209-193934-F115-bavaresco-murao-quintino-permutation-two-query-advantage",
+  "reviewer_operation": "site-review-iqr0r0NGiw7z0tDHA1Zc1IfoZoWxcnXH4pAzc7T0DQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第十页经典置换问句未指定次数。论文第 II 节和式 (16) 提供同一未知信道、共同有限预算和先验平均的比较语境。Lean 比较同实例的所有并行策略与所选序贯策略，涵盖全部正整数预算。固定输入元组后，逐输出选择先验质量最大的相容标签。再在有限元组中取最优者，因而并行最优值可达。随机化输入与解码给出这些成功率的加权平均。故实上界写法等价于严格超过并行最优值，且保留完整否定范围。两次查询见证已足以推出存在命题。冻结双语稿与同版管理详情相符，54 处公式通过 KaTeX 0.19.1 严格渲染。",
+  "source_digest": "32b8ec17e6362d638f5acbb24b796f23bf9c70f9998f6fc85199380d16592945",
+  "target_id": "proposition"
+}
