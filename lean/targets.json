@@ -14,14 +14,14 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Does there exist a finite alphabet, an indexed family of permutations of that alphabet, and a prior on the labels for which the average success probability of a two-query sequential strategy strictly exceeds a common upper bound on the average success probabilities of all two-query parallel strategies? Success means identifying the label. In each trial, one label is drawn from the prior and the same unknown permutation is queried twice.",
-          "title": "Two-query sequential advantage for classical permutation channels (Bavaresco–Murao–Quintino)",
-          "value": "A positive answer isolates the benefit of adapting the second query to the first output in a minimum-error discrimination task with reversible deterministic classical channels."
+          "statement": "Can a randomized sequential strategy achieve a strictly higher average probability of identifying the label of an unknown classical permutation channel than the best randomized parallel strategy, for some finite alphabet, finite ensemble with a prior, and common positive finite query budget?",
+          "title": "Can sequential queries improve classical permutation channel discrimination?",
+          "value": "A positive answer establishes a benefit of adapting later queries to earlier outputs in minimum-error discrimination of reversible deterministic classical channels."
         },
         "zh": {
-          "statement": "是否存在一个有限字母表、一个由标签索引的字母表置换族和一个标签先验分布，使得某个两次查询的序贯策略正确判别标签的平均概率，严格大于所有两次查询的并行策略所共有的一个成功率上界？每次试验从先验分布抽取一个标签，两次查询都作用于同一个未知置换。",
-          "title": "经典置换信道判别的两次查询序贯优势（Bavaresco–Murao–Quintino）",
-          "value": "肯定的答案表明，在可逆确定性经典信道的最小错误判别中，根据首次输出调整第二次查询就可以带来严格优势。"
+          "statement": "是否存在有限字母表、带先验分布的有限信道族和一个共同的有限正整数查询预算，使得某个随机化序贯策略正确识别未知经典置换信道的标签的平均概率，严格高于最优随机化并行策略？",
+          "title": "序贯查询能否提高经典置换信道的判别成功率？",
+          "value": "肯定答案表明，在可逆的确定性经典信道的最小错误判别中，根据较早的输出调整后续查询可以提高平均判别成功率。"
         }
       },
       "source": {
@@ -30,14 +30,14 @@
           "Mio Murao",
           "Marco Túlio Quintino"
         ],
-        "locator": "arXiv:2105.13369v3, § VII (Conclusion), printed and PDF p. 10, left column, the paragraph beginning on p. 9 with “Finally, an interesting open question”. The sentence beginning “Assuming the analog of a unitary channel” asks about sequential discrimination of channels described by permutation matrices.",
+        "locator": "arXiv 2105.13369 version three. In the conclusion on printed and PDF page ten, left column, in the sentence beginning “Assuming the analog of a unitary channel”.",
         "path": "README.md",
-        "prior_credit": "TrureTuring proves the existential two-query answer in D5.S3.Quantum.Information.ClassicalPermutationSequentialAdvantage.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. The construction uses a uniform prior on four permutations of six symbols and a common parallel upper bound of 3/4, while its sequential strategy succeeds with probability 1.",
-        "revision": "51fe9aa242ee5ebd40b4d488a538c78a9ec9e383",
-        "sha256": "d9a5ba65d35aceb73c6c02bc3757ad1b1d388370b3c1db92b209629046ae6609"
+        "prior_credit": "Trureturing provides the two-query witness. For a uniform prior on four permutations of six symbols, its sequential strategy succeeds with probability one, and every parallel strategy succeeds with probability at most three quarters. The linked result supplies a witness for the common budget in the existence claim.",
+        "revision": "8bad656d1bba95518242375cd3f6e9cbd5f07541",
+        "sha256": "32b8ec17e6362d638f5acbb24b796f23bf9c70f9998f6fc85199380d16592945"
       },
       "state": "preparing",
-      "target_digest": "db3871a53e49feebf33553c2b50e77f5ff1e9b8d57ce100a010772dc03ae6536"
+      "target_digest": "a3b3b3d4ae620a7c358008db9944fbc30b8c779b071e3898bd367fae7306fb29"
     }
   }
 }
